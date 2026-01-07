@@ -11,17 +11,21 @@ export default function Register() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await authFetch.post("/user/register", {
+      // ✅ FIX: correct backend endpoint
+      await authFetch.post("/auth/register", {
         username,
         password,
-        role: "STUDENT", // default role
+        role: "STUDENT",
       });
 
       alert("✅ Registration successful! Please login.");
-      window.location.href = "/"; // redirect to login page
+      window.location.href = "/"; // redirect to login
     } catch (err) {
       console.error(err);
-      alert(err.response?.data?.message || "❌ Registration failed. Username might be taken.");
+      alert(
+        err.response?.data?.message ||
+          "❌ Registration failed. Username might be taken."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -43,59 +47,41 @@ export default function Register() {
 
         <form onSubmit={handleRegister} className="px-6 py-6 space-y-4">
           {/* Username */}
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <i className="fas fa-user text-gray-400"></i>
-            </div>
-            <input
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              required
-            />
-          </div>
+          <input
+            type="text"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          />
 
           {/* Password */}
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <i className="fas fa-lock text-gray-400"></i>
-            </div>
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              required
-            />
-          </div>
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          />
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50"
+            className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50"
           >
-            {isLoading ? (
-              <span className="flex items-center justify-center">
-                <i className="fas fa-spinner fa-spin mr-2"></i> Creating account...
-              </span>
-            ) : (
-              "Create Account"
-            )}
+            {isLoading ? "Creating account..." : "Create Account"}
           </button>
 
-          {/* Redirect to Login */}
-          <div className="text-center mt-4">
-            <p className="text-sm text-gray-600">
-              Already have an account?{" "}
-              <a href="/" className="text-blue-600 font-semibold hover:underline">
-                Login
-              </a>
-            </p>
-          </div>
+          {/* Login redirect */}
+          <p className="text-center text-sm text-gray-600">
+            Already have an account?{" "}
+            <a href="/" className="text-blue-600 font-semibold hover:underline">
+              Login
+            </a>
+          </p>
         </form>
       </div>
     </div>
